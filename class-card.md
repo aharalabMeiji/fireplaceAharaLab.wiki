@@ -6,5 +6,7 @@ self.max_health ：体力の初期値\
 self.atk :攻撃力\
 self.taunt 挑発であるかどうか\
 self.data.description カードに書かれている「記述」\
+self.minion, self.spell, self.weapon カードの属性
+
 
 
