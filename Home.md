@@ -4,3 +4,6 @@ Welcome to the fireplaceAharaLab wiki!
 
 [[class Player]]
 
+[[class card]]
+
+[[ゲーム設定に関するもの]]
