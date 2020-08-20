@@ -10,8 +10,8 @@ self.minion, self.spell, self.weapon カードの属性
 
 self.zone：カードがいる場所。\
 >     class Zone(IntEnum):
->         	"""TAG_ZONE"""
->         	INVALID = 0
+>         """TAG_ZONE"""
+>         INVALID = 0
 >         PLAY = 1
 >         DECK = 2
 >         HAND = 3
