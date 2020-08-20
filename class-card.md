@@ -7,6 +7,43 @@ self.atk :攻撃力\
 self.taunt 挑発であるかどうか\
 self.data.description カードに書かれている「記述」\
 self.minion, self.spell, self.weapon カードの属性
+>     class CardType(IntEnum):
+>     	"""TAG_CARDTYPE"""
+>     	INVALID = 0
+>     	GAME = 1
+>     	PLAYER = 2
+>     	HERO = 3
+>     	MINION = 4
+>     	SPELL = 5
+>     	ENCHANTMENT = 6
+>     	WEAPON = 7
+>     	ITEM = 8
+>     	TOKEN = 9
+>     	HERO_POWER = 10
+>     	BLANK = 11
+>     	GAME_MODE_BUTTON = 12
+>     	MOVE_MINION_HOVER_TARGET = 22
+
+
+
+>     class CardClass(IntEnum):
+>     	"""TAG_CLASS"""
+>     	INVALID = 0
+>     	DEATHKNIGHT = 1
+>     	DRUID = 2
+>     	HUNTER = 3
+>     	MAGE = 4
+>     	PALADIN = 5
+>     	PRIEST = 6
+>     	ROGUE = 7
+>     	SHAMAN = 8
+>     	WARLOCK = 9
+>     	WARRIOR = 10
+>     	DREAM = 11
+>     	NEUTRAL = 12
+>     	WHIZBANG = 13
+>     	DEMONHUNTER = 14
+
 
 self.zone：カードがいる場所。
 >     class Zone(IntEnum):
