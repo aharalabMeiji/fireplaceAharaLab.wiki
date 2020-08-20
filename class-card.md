@@ -6,7 +6,7 @@ self.max_health ：体力の初期値\
 self.atk :攻撃力\
 self.taunt 挑発であるかどうか\
 self.data.description カードに書かれている「記述」\
-self.minion, self.spell, self.weapon カードの属性
+self.type カードの種類
 >     class CardType(IntEnum):
 >     	"""TAG_CARDTYPE"""
 >     	INVALID = 0
@@ -24,8 +24,7 @@ self.minion, self.spell, self.weapon カードの属性
 >     	GAME_MODE_BUTTON = 12
 >     	MOVE_MINION_HOVER_TARGET = 22
 
-
-
+self.card_class：カードの属性
 >     class CardClass(IntEnum):
 >     	"""TAG_CLASS"""
 >     	INVALID = 0
