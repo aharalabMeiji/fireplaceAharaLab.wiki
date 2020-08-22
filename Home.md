@@ -1,5 +1,13 @@
 Welcome to the fireplaceAharaLab wiki!
 
+[[はじめかた]]
+
+[[プレーヤーのつくりかた]]
+
+[[デッキのつくりかた]]
+
+[[Q-agentのつくりかた（提案）]]
+
 [[class Game]]
 
 [[class Player]]
