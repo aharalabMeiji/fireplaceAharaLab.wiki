@@ -8,6 +8,8 @@ Welcome to the fireplaceAharaLab wiki!
 
 [[Q-agentのつくりかた（提案）]]
 
+[[UCT-agent]]
+
 [[class Game]]
 
 [[class Player]]
