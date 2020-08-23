@@ -6,7 +6,7 @@ Welcome to the fireplaceAharaLab wiki!
 
 [[デッキのつくりかた]]
 
-[[Q-agentのつくりかた（提案）]]
+[[Q-agentについて]]
 
 [[UCT-agent]]
 
