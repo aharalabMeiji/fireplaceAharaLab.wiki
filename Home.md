@@ -6,6 +6,8 @@ Welcome to the fireplaceAharaLab wiki!
 
 [[デッキのつくりかた]]
 
+[[大会要領]]
+
 [[Q-agentについて]]
 
 [[UCT-agent]]
