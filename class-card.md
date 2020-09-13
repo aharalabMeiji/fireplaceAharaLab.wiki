@@ -64,6 +64,30 @@ self.play(target=---)：プレーに対象カードがある場合\
 self.can_attack()：場に出ているカードについて、何かしら攻撃可能なものがあるかどうか\
 self.targets：場に出ているカードについて、攻撃可能なもののリスト\
 self.attack(target=---)：場に出ているカードが敵を攻撃する
+ \
+asleep眠っている（カードの記述にはない。）\
+attackable攻撃可能\
+cant_attack攻撃不可能\
+cant_be_damagedダメージを受けない\
+cant_playプレイ不可能\
+charge突撃\
+deathrattles (断末魔の内容、リスト形式)\
+dormant休眠\
+enrage激怒\
+forgetful忘れっぽい（カードの記述にはないが、意図したターゲットではない敵ターゲットを攻撃する可能性が50％あり。）\
+frozen冷凍\
+has_battlecry雄叫び\
+has_choose_one選択モードがある\
+has_comboコンボ\
+has_deathrattle断末魔\
+has_inspire激励\
+heropower_damageヒーローパワーのダメージ\
+lifesteal生命奪取\
+poinsonous猛毒\
+rush急襲\
+silenced沈黙\
+taunt挑発\
+
 
 
 
