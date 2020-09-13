@@ -45,17 +45,47 @@ self.card_class：カードの属性
 
 
 self.zone：カードがいる場所。
->     class Zone(IntEnum):
->         """TAG_ZONE"""
->         INVALID = 0
->         PLAY = 1
->         DECK = 2
->         HAND = 3
->         GRAVEYARD = 4
->         REMOVEDFROMGAME = 5
->         SETASIDE = 6
->         SECRET = 7
+>      class Zone(IntEnum):
+>          """TAG_ZONE"""
+>          INVALID = 0
+>          PLAY = 1
+>          DECK = 2
+>          HAND = 3
+>          GRAVEYARD = 4
+>          REMOVEDFROMGAME = 5
+>          SETASIDE = 6
+>          SECRET = 7
 
+self.race
+>     class Race(IntEnum):
+>         INVALID = 0
+>         BLOODELF = 1
+>         DRAENEI = 2
+>         DWARF = 3
+>         GNOME = 4
+>         GOBLIN = 5
+>         HUMAN = 6
+>         NIGHTELF = 7
+>         ORC = 8
+>         TAUREN = 9
+>         TROLL = 10
+>         UNDEAD = 11
+>         WORGEN = 12
+>         GOBLIN2 = 13
+>         MURLOC = 14
+>         DEMON = 15
+>         SCOURGE = 16
+>         MECHANICAL = 17
+>         ELEMENTAL = 18
+>         OGRE = 19
+>         BEAST = 20
+>         TOTEM = 21
+>         NERUBIAN = 22
+>         PIRATE = 23
+>         DRAGON = 24
+>         BLANK = 25
+>         ALL = 26
+>         EGG = 38
 
 self.playable()：手持ちのカードがプレー可能かどうか\
 self.require_target()：手持ちのカードについて、執行するときに対象者が必要かどうか\
