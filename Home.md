@@ -18,4 +18,6 @@ Welcome to the fireplaceAharaLab wiki!
 
 [[class card]]
 
+[[class Candidate]]
+
 [[ゲーム設定に関するもの]]
