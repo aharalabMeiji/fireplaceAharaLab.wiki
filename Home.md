@@ -21,3 +21,5 @@ Welcome to the fireplaceAharaLab wiki!
 [[class Candidate]]
 
 [[ゲーム設定に関するもの]]
+
+[[カードの効果に関する考察]]
