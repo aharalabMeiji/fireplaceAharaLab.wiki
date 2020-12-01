@@ -41,42 +41,96 @@
 
 以下では T=TARGET, B=BUFF, A=AMOUNT, C=CARD, CS=CARDS,
 
-`Buff(T,BUFF)`
+`Buff(T,BUFF)`スタッツを変更する
 
-`Bounce(T)`
+`Bounce(T)`ミニョンをハンドに呼び戻す
 
-`CopyDeathrattles(T,DEATHRATTLES)`
+`CopyDeathrattles(T,DEATHRATTLES)`断末魔の能力をコピーする
 
-`Counter(T)`
+`Counter(T)`？
 
 `Predamage(T,A)`
 
-`PutOnTop(T,C)`
+`PutOnTop(T,C)`カードをデッキトップに入れる
 
-`Damage(T,A)`
+`Damage(T,A)`ダメージを与える（Hitとの違いは？）
 
-`Deathrattle(T)`
+`Deathrattle(T)`断末魔の能力を？
 
-`Battlecry(C,T)`
+`Battlecry(C,T)`雄叫びの能力を？
 
-`Destroy(T)`
+`Destroy(T)`ミニオンを破壊する
 
-`Discard(T)`
+`Discard(T)`カードを捨てる
 
-`Discover(T,CARDS)`
+`Discover(T,CARDS)`カード群の中から発見する
 
-`Draw(T,C)`
+`Draw(T,C)`カードをデッキから引く、カードをハンドに加える
+
+`Give(T,C)`カードをハンドに加える
 
 `Fatigue(T)`
 
-`ForceDraw(T)`
+`ForceDraw(T)`無理やりデッキから引かせる
 
-`DrawUntil(T,A)`
+`DrawUntil(T,A)`指定枚数になるまでデッキから引く
 
-`FullHeal(T)`
+`FullHeal(T)`ヘルスを満タンにする
 
-`GainArmor(T,A)`
+`GainArmor(T,A)`攻撃力をアップする
 
-`GainMana(T,A)`
+`GainMana(T,A)`マナをアップする
 
+`SpendMana(T,A)`マナを消費する
 
+`FillMana(T)`マナを満タンにする
+
+`ManaThisTurn(T,A)`このターンだけマナ数を変更する
+
+`Hit(T,A)`顔をなぐる
+
+`Heal(T,A)`ヘルスをアップする
+
+`Mill(T,A)`Ａ枚のデッキトップを捨てる
+
+`Morph(T,C)`ＴをＣに変化させる
+
+`Retarget(T,C)`攻撃対象を変更する
+
+`Reveal(T)`秘策を明かす
+
+`SetCurrentHealth(T,A)`ヘルスの値を設定する
+
+`SetTag(T,TAGS)`タグをオンにする
+
+`UnsetTag(T,TAGS)`タグをオフにする
+
+`Silence(T)`沈黙にする
+
+`Summon(T,C)`召喚する
+
+`Suffle(T,C)`デッキの中にカードを混ぜる
+
+`Swap(T,OTHER)`ゾーンを交換する
+
+`SwapHealth(T,OTHER,BUFF)`体力を交換する
+
+`Steal(T,CONTROLLER)`ＴをＣＯＮＴＲＯＬＬＥＲが盗む
+
+`UnlockOverload(T)`オーバーロードされているものをキャンセルする
+
+`CastSpell(C)`呪文を唱える
+
+`Evolve(T,A)`Ｔのカードのコストを上げるような別のカードにする
+
+`ExtraAttack(T)`再攻撃
+
+`SwapState(T,OTHER,BUFF)`スタッツを交換する
+
+`CopyState(T,BUFF)`スタッツをコピーする
+
+`RefreshHeroPower(HEROPOWER)`ヒロパを交換する
+
+`Upgrade(T)`target.upgrade_counter +=1
+
+`Awaken(T)`眠るミニオンを起こす
