@@ -16,6 +16,8 @@ Welcome to the fireplaceAharaLab wiki!
 
 [[class Player]]
 
+[[class Action]]
+
 [[class card]]
 
 [[class Candidate]]
