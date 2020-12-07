@@ -1,3 +1,5 @@
+**このページの内容は「カードの能力を実装する」ために必要な知識です。エージェント作成には関係ありません。**
+
 `Action`は`GameAction`(GA)と`TargetedAction`(TA)からなる。
 
 `class Action`は、以下の関数を持つ\
