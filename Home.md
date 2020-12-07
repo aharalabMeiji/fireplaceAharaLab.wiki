@@ -16,6 +16,8 @@ Welcome to the fireplaceAharaLab wiki!
 
 [[UCT-agent]]
 
+[[プリセットされたエージェントたち]]
+
 ## エージェント開発に必要なクラスの情報
 
 [[class Game]]
