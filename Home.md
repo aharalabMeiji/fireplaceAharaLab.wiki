@@ -1,5 +1,7 @@
 Welcome to the fireplaceAharaLab wiki!
 
+＃一般的なこと
+
 [[はじめかた]]
 
 [[エージェントクラスによるエージェントのつくり方]]  
@@ -8,9 +10,13 @@ Welcome to the fireplaceAharaLab wiki!
 
 [[大会要領]]
 
+# エージェントのこと
+
 [[Q-agentについて]]
 
 [[UCT-agent]]
+
+# エージェント開発に必要なクラスの情報
 
 [[class Game]]
 
@@ -21,6 +27,8 @@ Welcome to the fireplaceAharaLab wiki!
 [[class card]]
 
 [[class Candidate]]
+
+# 「中の人」への入り口
 
 [[ゲーム設定に関するもの]]
 
