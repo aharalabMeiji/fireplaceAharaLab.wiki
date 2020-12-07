@@ -1,6 +1,6 @@
 Welcome to the fireplaceAharaLab wiki!
 
-＃一般的なこと
+## 一般的なこと
 
 [[はじめかた]]
 
@@ -10,13 +10,13 @@ Welcome to the fireplaceAharaLab wiki!
 
 [[大会要領]]
 
-# エージェントのこと
+## エージェントのこと
 
 [[Q-agentについて]]
 
 [[UCT-agent]]
 
-# エージェント開発に必要なクラスの情報
+## エージェント開発に必要なクラスの情報
 
 [[class Game]]
 
@@ -28,7 +28,7 @@ Welcome to the fireplaceAharaLab wiki!
 
 [[class Candidate]]
 
-# 「中の人」への入り口
+##「中の人」への入り口
 
 [[ゲーム設定に関するもの]]
 
