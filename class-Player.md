@@ -2,11 +2,12 @@
 
 主なメンバー変数.\
 self.name：名前\
-self.deck：デッキエージェントをここを除いてしまうとチートになってしまう気がするが・・・\
+self.deck：デッキエージェント（相手のここを覗いてしまうとチートになってしまう気がするが・・・）\
 self.hand：手札\
 self.field:場に出ているカードたち\
 self.graveyard：墓場にいるカードたち\
 self.hero：ヒーロー\
+self.hero.power：ヒーローパワー\
 self.weapon：武器\
 self.opponent：対戦相手\
 （self.opponent.handとすれば対戦相手の手札が見えてしまうけどね。）\
