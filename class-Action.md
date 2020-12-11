@@ -11,11 +11,13 @@
 
 以下はGAの一覧である。（A=ATTACKER,C=CARD,CH=CHOOSE,CS=CARDS,D=DEFFENDER,E=ENTITY,I=INDEX,P=PLAYER,）
 
+`Activate(P,C,T)`ヒロパをプレイする
+
 `Attack(A,D)`攻撃したかどうか
 
 `BeginTurn(P)`ターンが始まったかどうか
 
-`EndTurn(P)`ターンが終わったかどうか
+`Choice(P,CS,C)`
 
 `Concede(P)`投了
 
@@ -25,41 +27,41 @@
 
 `Death(E)`死
 
-`Joust(CHALLENGER, D)`一騎打ち
-
-`Choice(P,CS,C)`
+`EndTurn(P)`ターンが終わったかどうか
 
 `GenericChoice(P.CS.C)`
 
+`Joust(CHALLENGER, D)`一騎打ち
+
 `MulliganCHoice(P,CS,C)`
 
-`Play(P,C,T,INDEX,CHOOSE)`カードをプレイする
-
-`Activate(P,C,T)`ヒロパをプレイする
-
 `Overload(P,AMOUNT)`オーバーロードを増減する
+
+`Play(P,C,T,INDEX,CHOOSE)`カードをプレイする
 
 ## TargetedAction
 
 以下では T=TARGET, B=BUFF, A=AMOUNT, C=CARD, CS=CARDS,
 
-`Buff(T,BUFF)`スタッツを変更する
+`Awaken(T)`眠るミニオンを起こす
+
+`Battlecry(C,T)`雄叫びの能力を？
 
 `Bounce(T)`ミニョンをハンドに呼び戻す
 
+`Buff(T,BUFF)`スタッツを変更する
+
+`CastSpell(C)`呪文を唱える
+
 `CopyDeathrattles(T,DEATHRATTLES)`断末魔の能力をコピーする
 
-`Counter(T)`？
+`CopyState(T,BUFF)`スタッツをコピーする
 
-`Predamage(T,A)`
-
-`PutOnTop(T,C)`カードをデッキトップに入れる
+`Counter(T)`ターゲットをプレイ不能状態にする
 
 `Damage(T,A)`ダメージを与える（Hitとの違いは？）
 
 `Deathrattle(T)`断末魔の能力を？
-
-`Battlecry(C,T)`雄叫びの能力を？
 
 `Destroy(T)`ミニオンを破壊する
 
@@ -69,13 +71,17 @@
 
 `Draw(T,C)`カードをデッキから引く、カードをハンドに加える
 
-`Give(T,C)`カードをハンドに加える
+`DrawUntil(T,A)`指定枚数になるまでデッキから引く
+
+`Evolve(T,A)`Ｔのカードのコストを上げるような別のカードにする
+
+`ExtraAttack(T)`再攻撃
 
 `Fatigue(T)`
 
-`ForceDraw(T)`無理やりデッキから引かせる
+`FillMana(T)`マナを満タンにする
 
-`DrawUntil(T,A)`指定枚数になるまでデッキから引く
+`ForceDraw(T)`無理やりデッキから引かせる
 
 `FullHeal(T)`ヘルスを満タンにする
 
@@ -83,56 +89,69 @@
 
 `GainMana(T,A)`マナをアップする
 
-`SpendMana(T,A)`マナを消費する
+`Give(T,C)`カードをハンドに加える
 
-`FillMana(T)`マナを満タンにする
-
-`ManaThisTurn(T,A)`このターンだけマナ数を変更する
+`Heal(T,A)`ヘルスをアップする
 
 `Hit(T,A)`顔をなぐる
 
-`Heal(T,A)`ヘルスをアップする
+`HitAndExcess(T,A)`ヒットして、余った分を両脇に分配する
+
+`HoldinHatch(T,C)`ハッチにカードをためる
+
+`ManaThisTurn(T,A)`このターンだけマナ数を変更する
 
 `Mill(T,A)`Ａ枚のデッキトップを捨てる
 
 `Morph(T,C)`ＴをＣに変化させる
 
+`OpenHatch(T)`ハッチを開けて開放する
+
+`Predamage(T,A)`
+
+`PutOnTop(T,C)`カードをデッキトップに入れる
+
+`RefreshHeroPower(HEROPOWER)`ヒロパを交換する
+
+`RegularAttack(T,OTHER)`ATK分のダメージを与える。
+
 `Retarget(T,C)`攻撃対象を変更する
 
 `Reveal(T)`秘策を明かす
+
+`SetCurrentCost(T,A)`コストの値を設定する
 
 `SetCurrentHealth(T,A)`ヘルスの値を設定する
 
 `SetTag(T,TAGS)`タグをオンにする
 
-`UnsetTag(T,TAGS)`タグをオフにする
+`SidequestCounter(T,A,TARGETACTION)`カードに回数をためていって、Aを超えたらTARGETACTIONを実行する。
+
+`SidequestCounterClear(T)`カードのクエストカウンターを０にする
+
+`SidequestManaCounter(T,C,A,TARGETACTION)`カードにマナ数をためていって、Aを超えたらTARGETACTIONを実行する。
 
 `Silence(T)`沈黙にする
 
-`Summon(T,C)`召喚する
-
-`Suffle(T,C)`デッキの中にカードを混ぜる
-
-`Swap(T,OTHER)`ゾーンを交換する
-
-`SwapHealth(T,OTHER,BUFF)`体力を交換する
+`SpendMana(T,A)`マナを消費する
 
 `Steal(T,CONTROLLER)`ＴをＣＯＮＴＲＯＬＬＥＲが盗む
 
-`UnlockOverload(T)`オーバーロードされているものをキャンセルする
+`Suffle(T,C)`デッキの中にカードを混ぜる
 
-`CastSpell(C)`呪文を唱える
+`Summon(T,C)`召喚する
 
-`Evolve(T,A)`Ｔのカードのコストを上げるような別のカードにする
+`Swap(T,OTHER)`ゾーンを交換する
 
-`ExtraAttack(T)`再攻撃
+`SwapController(T,OTHER)`ヒロパを交換する
+
+`SwapHealth(T,OTHER,BUFF)`体力を交換する
 
 `SwapState(T,OTHER,BUFF)`スタッツを交換する
 
-`CopyState(T,BUFF)`スタッツをコピーする
+`UnlockOverload(T)`オーバーロードされているものをキャンセルする
 
-`RefreshHeroPower(HEROPOWER)`ヒロパを交換する
+`UnsetTag(T,TAGS)`タグをオフにする
 
 `Upgrade(T)`target.upgrade_counter +=1
 
-`Awaken(T)`眠るミニオンを起こす
