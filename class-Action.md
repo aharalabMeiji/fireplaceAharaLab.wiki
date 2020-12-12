@@ -155,3 +155,6 @@
 
 `Upgrade(T)`target.upgrade_counter +=1
 
+## 似ているがTargetedActionではないもの。（使い方は同じ）
+
+`Freeze(T)`凍らせる
