@@ -35,3 +35,5 @@ Welcome to the fireplaceAharaLab wiki!
 [[ゲーム設定に関するもの]]
 
 [[カードの効果に関する考察]]
+
+[[EnumSelectorまわり]]
