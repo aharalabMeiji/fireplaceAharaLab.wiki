@@ -18,3 +18,12 @@ selector.py には AttrValue(SelectorEntityValue) というクラスがあり、
           		return entity.tags.get(self.tag, 0)
 
 と定義されている。
+
+### 例
+
+          class SCH_537:#OK
+          	"""Trick Totem	Rare"""
+          	#At the end of your turn, cast a random spell that costs (3) or less.
+          	events = OWN_TURN_END.on(CastSpell(RANDOM(SPELL + (COST==3)))) 
+
+こんな感じ。
