@@ -13,7 +13,7 @@
 
 `Activate(P,C,T)`ヒロパをプレイする
 
-`Attack(A,D)`攻撃したかどうか（on, afterに対応）
+`Attack(A,D)`攻撃したかどうか（on, afterに対応）（attacker, defenderを参照できる）
 
 `BeginTurn(P)`ターンが始まったかどうか
 
@@ -129,7 +129,7 @@
 
 `SidequestCounterClear(T)`カードのクエストカウンターを０にする
 
-`SidequestManaCounter(T,C,A,TARGETACTION)`カードにマナ数をためていって、Aを超えたらTARGETACTIONを実行する。
+`SidequestManaCounter(T,C,A,TARGETACTION)`カードCにマナ数をためていって、Aを超えたらTARGETACTIONを実行する。
 
 `Silence(T)`沈黙にする
 
@@ -139,7 +139,7 @@
 
 `Suffle(T,C)`デッキの中にカードを混ぜる
 
-`Summon(T,C)`召喚する
+`Summon(T,C)`召喚する（on, afterに対応、target, cardを参照できる）
 
 `Swap(T,OTHER)`ゾーンを交換する
 
