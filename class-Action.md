@@ -13,7 +13,7 @@
 
 `Activate(P,C,T)`ヒロパをプレイする
 
-`Attack(A,D)`攻撃したかどうか
+`Attack(A,D)`攻撃したかどうか（on, afterに対応）
 
 `BeginTurn(P)`ターンが始まったかどうか
 
@@ -25,7 +25,7 @@
 
 `Deaths()`プレイゾ－ンの死を処理する
 
-`Death(E)`死
+`Death(E)`死(onに対応)
 
 `EndTurn(P)`ターンが終わったかどうか
 
