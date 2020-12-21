@@ -27,6 +27,8 @@
 
 `Death(E)`死(onに対応)
 
+---->これは「死んでから判定」するので、`Death(FRIENDLY_MINIONS + MECH).on(..`は誤り。`Death(FRIENDLY + MECH).on(..`がただしい。
+
 `EndTurn(P)`ターンが終わったかどうか
 
 `GenericChoice(P.CS.C)`
