@@ -39,7 +39,7 @@
 
 `Overload(P,AMOUNT)`オーバーロードを増減する
 
-`Play(P,C,T,INDEX,CHOOSE)`カードをプレイする
+`Play(P,C,T,INDEX,CHOOSE)`カードをプレイする→（onとafterに対応）→PLAYER,CARD,TARGETが使える。
 
 ## TargetedAction
 
