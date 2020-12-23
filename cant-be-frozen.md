@@ -14,3 +14,8 @@ The game tag `GameTag.CANT_BE_FROZEN` is the flag for ignore `Freeze` action.
 
         cant_be_frozen = boolean_property("cant_be_frozen")
 
+## Definition of Freeze() in fireplace.cards.utils
+
+        ## Freeze = lambda target: SetTag(target, (GameTag.FROZEN, ))## delete
+
+## Re-definition of Freeze() in fireplace.actions
