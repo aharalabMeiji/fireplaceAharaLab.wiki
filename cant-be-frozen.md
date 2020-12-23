@@ -19,3 +19,15 @@ The game tag `GameTag.CANT_BE_FROZEN` is the flag for ignore `Freeze` action.
         ## Freeze = lambda target: SetTag(target, (GameTag.FROZEN, ))## delete
 
 ## Re-definition of Freeze() in fireplace.actions
+
+        class Freeze(TargetedAction):
+        	"""        
+        
+        	"""
+        	TARGET = ActionArg()#TARGET
+        	def do(self, source, target):
+        		log.info("%r Freezes %r", self, target)
+        		if not target.tags[GameTag.CANT_BE_FROZEN]:
+        			SetTag(target, (GameTag.FROZEN, )).trigger(source)
+        		else:
+        			log.info("Freezing is blocked!")
