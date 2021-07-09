@@ -32,6 +32,8 @@ Welcome to the fireplaceAharaLab wiki!
 
 ##「中の人」への入り口
 
+[[ルール変更]]
+
 [[ゲーム設定に関するもの]]
 
 [[カードの効果に関する考察]]
