@@ -32,9 +32,11 @@ Welcome to the fireplaceAharaLab wiki!
 
 [[class Candidate]]
 
-##「中の人」への入り口
+## 「中の人」への入り口
 
 [[ゲームルールの一時的変更の方法]]
+
+[[カード効果の実装手順]]
 
 [[カードの効果に関する考察]]
 
