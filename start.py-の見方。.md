@@ -32,7 +32,7 @@
        Human1=HumanAgent("Human1",HumanAgent.HumanInput,myClass=CardClass.MAGE,
            mulliganStrategy=HumanAgent.HumanInputMulligan)
 
-（これは一定のフォーマットを持つHumanAgent.HumanInputMulliganという関数を準備することが必要。詳細は[[マリガンチョイスのプログラミング]]を参照のこと。）
+（これは一定のフォーマットを持つHumanAgent.HumanInputMulliganという関数を準備することが必要。詳細は[[マリガンもできるエージェント]]を参照のこと。）
 
 ## ゲームを呼び出す関数`play_set_of_games`
 
