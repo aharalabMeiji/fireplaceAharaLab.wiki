@@ -12,6 +12,8 @@ Welcome to the fireplaceAharaLab wiki!
 
 [[第一回大会要領]]
 
+[[第二回大会要領]]
+
 ## エージェントのこと
 
 [[Q-agentについて]]
