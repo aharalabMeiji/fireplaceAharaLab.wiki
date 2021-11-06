@@ -10,7 +10,7 @@ Welcome to the fireplaceAharaLab wiki!
 
 [[デッキのつくりかた]]
 
-[[大会要領]]
+[[第一回大会要領]]
 
 ## エージェントのこと
 
