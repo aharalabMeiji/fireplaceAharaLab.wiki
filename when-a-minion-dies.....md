@@ -68,15 +68,15 @@ Deathsはつぎの場所でtriggerされる
 					print("this case is annoying us.")
 				return## avoid infinte loop
 			self.refresh_auras()
-			#self.process_deaths()#ここでコールするのをやめる
+			self.process_deaths()
 
 1. `self.manager.action_end(type, source)`はゲームマネージャー周りの話なのでＯＫ
 2. `self._action_stack -= 1`というフラグ調整も一応わかる（Death作業を行う間だけフラグが1加算されている）
 3. `self._action_stack`が1以上だとすると、self.refresh_auras()とself.process_death()がコールされる。
 
-特に、self.process_death()がコールされるところが問題で、ここが無限ループの温床になっている。いまは、どういう条件で無限ループが起こるか解析できていないので、無条件でreturnしているが、実はこのreturnはかなり頻繁に実行されており、適切に動いているかどうかの検証は必要である。
+特に、self.process_death()がコールされるところが問題で、ここが無限ループの温床になっている。いまは、どういう条件で無限ループが起こるか解析できていないので、無条件でreturnしているが、実はこのreturnはかなり頻繁に実行されており、適切に動いているかどうかの検証は必要である。一方で、`action_end`は`action_start`とペアになって別のところでもかなり頻繁にコールされており、この内容を変更することは影響が大きいと考えられる。
 
-ここを訪れる理由としては、「ミニオンが死ぬ」(A)「Deathがtriggerされる」「deathrattleがtriggerされる」「deathrattleでダメージを受けた別のミニオンが死ぬ」「process_deathsがコールされる」のようなことが想定される。このばあい、(A)のところで_action_stack=1になっているので、`if not self._action_stack:`の対象になる。しかし、process_deathsをコールしてよいのか・・・・を再考する必要がある。はず。
+ここを訪れる理由としては、「ミニオンが死ぬ」(A)「Deathがtriggerされる」「deathrattleがtriggerされる」「deathrattleでダメージを受けた別のミニオンが死ぬ」「process_deathsがコールされる」のようなことが想定される。このばあい、(A)のところで_action_stack=1になっているので、`if not self._action_stack:`の対象になる。
 
 
 
@@ -96,10 +96,10 @@ Deathsはつぎの場所でtriggerされる
 まず、連鎖的に死亡が発生しているが、正しく断末魔が1回動くためにはDeathが1回triggerされる必要がある。そのうえで無限ループに陥らないことが肝要。
 
 * `BG_Attack(グウル,敵)`
-* `Hit(グウル,3)`
-* `PreDamage(グウル,3)`
-* `Damage(グウル,3)`（グウル.to_be_destroyed:=1）
-* `Deaths()`（BG_Attackに引き続いてDeathsが呼ばれる）
+	* `Hit(グウル,3)`
+	* `PreDamage(グウル,3)`
+	* `Damage(グウル,3)`（グウル.to_be_destroyed:=1）（ここでcard.damageが加算され、実質的に死亡するかの条件が得られる。）
+* `Deaths()`（BG_Attackに引き続いてDeathsが呼ばれる。ここがやや人為的な作業になっている。これに従うならば、すべての単独のHitのtriggerに対してDeathsをtriggerしなければいけなくなる。）
 * `game.process_death()`
 * `game.action_start(BlockType.DEATHS, self, 0, None)` （`self._action_stack := 1`）
 * `グウル.zone:=Zone.GRAVEYARD`
