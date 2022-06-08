@@ -1,6 +1,6 @@
 ### class Damage 
 
-Hitがtriggerされると、順に`Predamage, Damage`がtriggerされ、ダメージの量と形態が決定される。（ここではヒットポイントの現象は行われない？！）`divine_shield, lifesteal, poisonous`の処理はDamageで行われる。
+Hitがtriggerされると、順に`Predamage, Damage`がtriggerされ、ダメージの量と形態が決定される。（ここではヒットポイントの減少は行われない。）`divine_shield, lifesteal, poisonous`の処理はDamageで行われる。
 
 ちなみに、HitやDamageだけではﾀﾋ亡処理は行われない。
 
@@ -81,6 +81,30 @@ Deathsはつぎの場所でtriggerされる
 
 
 ### class Death
+
+1. Deathrattle(target)がtriggerされる
+
+## 例題
+
+### 問題
+
+バトグラにおいて「グウル」が相手を攻撃し、3ダメを受けてグウルは死亡。断末魔が発生し、すべてのミニオンに1ダメ。この1ダメをうけて、敵側の1/1インプが死亡。インプの断末魔が発生し、インプが2体召喚される。 
+
+### 注目点
+
+まず、連鎖的に死亡が発生しているが、正しく断末魔が1回動くためにはDeathが1回triggerされる必要がある。そのうえで無限ループに陥らないことが肝要。
+
+* `BG_Attack(グウル,敵)`
+* `Hit(グウル,3)`
+* `PreDamage(グウル,3)`
+* `Damage(グウル,3)`（グウル.to_be_destroyed:=1）
+* `Deaths()`（BG_Attackに引き続いてDeathsが呼ばれる）
+* `game.process_death()`
+* `game.action_start(BlockType.DEATHS, self, 0, None)` （`self._action_stack := 1`）
+* `グウル.zone:=Zone.GRAVEYARD`
+* `Death(グウル)`
+* `Deathrattle(グウル)`
+** `Hit(インプ,1)`
 
 
 
