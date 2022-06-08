@@ -100,12 +100,19 @@ Deathsはつぎの場所でtriggerされる
 	* `PreDamage(グウル,3)`
 	* `Damage(グウル,3)`（グウル.to_be_destroyed:=1）（ここでcard.damageが加算され、実質的に死亡するかの条件が得られる。）
 * `Deaths()`（BG_Attackに引き続いてDeathsが呼ばれる。ここがやや人為的な作業になっている。これに従うならば、すべての単独のHitのtriggerに対してDeathsをtriggerしなければいけなくなる。）
-* `game.process_death()`
-* `game.action_start(BlockType.DEATHS, self, 0, None)` （`self._action_stack := 1`）
-* `グウル.zone:=Zone.GRAVEYARD`
-* `Death(グウル)`
-* `Deathrattle(グウル)`
-* `Hit(インプ,1)`
-* `Predamage(インプ,1)`
-* `Damage(インプ,1)`
-* `Deaths()`（Hitに引き続いてDeathsが呼ばれる）（グウルのdeathrattle内で）
+	* `game.process_death()`
+		* `game.action_start(BlockType.DEATHS, self, 0, None)` （`self._action_stack := 1`）
+		* `グウル.zone:=Zone.GRAVEYARD`
+		* `Death(グウル)`
+			* `Deathrattle(グウル)`
+				* `Hit(インプ,1)`
+					* `Predamage(インプ,1)`
+					* `Damage(インプ,1)`
+				* `Deaths()`（Hitに引き続いてDeathsが呼ばれる）（グウルのdeathrattle内で）
+					* `game.process_death()`
+						* `game.action_start(BlockType.DEATHS, self, 0, None)` （`self._action_stack := 2`）
+						* `インプ.zone:=Zone.GRAVEYARD`
+						* `Death(インプ)`
+						* `Deathrattle(インプ)`（以下略）
+						* action_end(self, type, source):（`self._action_stack := 1`）
+		* action_end(self, type, source):（`self._action_stack := 0`）
