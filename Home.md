@@ -47,3 +47,5 @@ Welcome to the fireplaceAharaLab wiki!
 [[カードの効果に関する考察]]
 
 [[EnumSelectorまわり]]
+
+[[when a minion dies....]]
