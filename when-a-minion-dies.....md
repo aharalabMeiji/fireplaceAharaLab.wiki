@@ -30,9 +30,9 @@ Deathsはつぎの場所でtriggerされる
 
 3. そのあとに次の3行がコールされる（ここが問題）
 
-	self.check_for_end_game()
-	self.trigger(self, actions, event_args=None)
-	self.action_end(BlockType.DEATHS, self)
+`	self.check_for_end_game()`
+	`self.trigger(self, actions, event_args=None)`
+	`self.action_end(BlockType.DEATHS, self)`
 
 ### game.action_start
 
