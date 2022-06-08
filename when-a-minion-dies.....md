@@ -20,7 +20,7 @@ Deathsはつぎの場所でtriggerされる
 
 ### `game.process_death()`
 
-0. `game.process_death()`は「`Deaths`」と「`game.action_end`」で実行される。
+0. `game.process_death()`は「`Deaths`」で実行される。
 
 1. 生きているentity全体(game.live_entities）のなかからto_be_destroyedフラグが立っているものだけをピックアップ
 
@@ -30,14 +30,13 @@ Deathsはつぎの場所でtriggerされる
 
 2. ピックアップされたentityについてzoneをGRAVEYARDにしたのちにDeathをtriggerする
 
-3. そのあとに次の3行がコールされる（ここが問題）
+3. そのあとに次の3行がコールされる
 
 		self.check_for_end_game()
-		self.trigger(self, actions, event_args=None)
+		self.trigger(self, actions, event_args=None)# Deathのtrigger
 		self.action_end(BlockType.DEATHS, self)
 
 ### game.action_start
-
 
 	def action_start(self, type, source, index, target):
 		self.manager.action_start(type, source, index, target)
@@ -63,13 +62,13 @@ Deathsはつぎの場所でtriggerされる
 			self._action_stack -= 1
 		if not self._action_stack:
 			if Config.LOGINFO:
-				print("(Game.action_end)Empty stack, refreshing auras and processing deaths")
+				print("(Game.action_end)Empty stack, refreshing auras")
 			if type ==BlockType.DEATHS:
 				if Config.LOGINFO:
 					print("this case is annoying us.")
 				return## avoid infinte loop
 			self.refresh_auras()
-			self.process_deaths()
+			#self.process_deaths()#ここでコールするのをやめる
 
 1. `self.manager.action_end(type, source)`はゲームマネージャー周りの話なのでＯＫ
 2. `self._action_stack -= 1`というフラグ調整も一応わかる（Death作業を行う間だけフラグが1加算されている）
