@@ -20,6 +20,8 @@ Deathsはつぎの場所でtriggerされる
 
 ### `game.process_death()`
 
+0. `game.process_death()`は「`Deaths`」と「`game.action_end`」で実行される。
+
 1. 生きているentity全体(game.live_entities）のなかからto_be_destroyedフラグが立っているものだけをピックアップ
 
 2. 次のものが実行される。
@@ -71,7 +73,7 @@ Deathsはつぎの場所でtriggerされる
 
 1. `self.manager.action_end(type, source)`はゲームマネージャー周りの話なのでＯＫ
 2. `self._action_stack -= 1`というフラグ調整も一応わかる（Death作業を行う間だけフラグが1加算されている）
-3. `self._action_stack`が1以上だとすると、self.refresh?auras()とself.process_death()がコールされる。
+3. `self._action_stack`が1以上だとすると、self.refresh_auras()とself.process_death()がコールされる。
 
 特に、self.process_death()がコールされるところが問題で、ここが無限ループの温床になっている。いまは、どういう条件で無限ループが起こるか解析できていないので、無条件でreturnしているが、実はこのreturnはかなり頻繁に実行されており、適切に動いているかどうかの検証は必要である。
 
@@ -104,7 +106,7 @@ Deathsはつぎの場所でtriggerされる
 * `グウル.zone:=Zone.GRAVEYARD`
 * `Death(グウル)`
 * `Deathrattle(グウル)`
-** `Hit(インプ,1)`
-
-
-
+* `Hit(インプ,1)`
+* `Predamage(インプ,1)`
+* `Damage(インプ,1)`
+* `Deaths()`（Hitに引き続いてDeathsが呼ばれる）（グウルのdeathrattle内で）
