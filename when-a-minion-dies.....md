@@ -2,33 +2,29 @@
 
 Hitがtriggerされると、順に`Predamage, Damage`がtriggerされ、ダメージの量と形態が決定される。（ここではヒットポイントの減少は行われない。）`divine_shield, lifesteal, poisonous`の処理はDamageで行われる。
 
-ちなみに、HitやDamageだけではﾀﾋ亡処理は行われない。
+(2022/6/9 - )`Damage`をtriggerするとき、`Deaths`もtriggerするようにしてみた。
 
 ### class Deaths
 
-Deathsはつぎの場所でtriggerされる
+`Deaths`はつぎの場所でtriggerされる
 
-1. Spellカードが実行されたとき
+1. `Spell`カードが実行されたとき
 
-2. BG_Attackが実行された後（BG_Attackにはふくまれておらず、自前でtriggerしている）
-
-3. card.destroyが実行されたとき
-
-4. カード実装でHitがtriggerされるときにはDeathsのtriggerも必要。
+3. `card.destroy`が実行されたとき
 
 実行内容：`game.process_deaths()`がコールされ、ＨＰが0になる状況のものの処理を行う。
 
-### `game.process_death()`
+### game.process_death()
 
-0. `game.process_death()`は「`Deaths`」で実行される。
+0. `game.process_death()`は`Deaths`で実行される。
 
-1. 生きているentity全体(game.live_entities）のなかからto_be_destroyedフラグが立っているものだけをピックアップ
+1. 生きているentity全体(`game.live_entities`）のなかからto_be_destroyedフラグが立っているものだけをピックアップ
 
 2. 次のものが実行される。
 
-	self.action_start(BlockType.DEATHS, self, 0, None)
+		self.action_start(BlockType.DEATHS, self, 0, None)
 
-2. ピックアップされたentityについてzoneをGRAVEYARDにしたのちにDeathをtriggerする
+2. ピックアップされたentityについてzoneをGRAVEYARDにしたのちに`Death`をtriggerする
 
 3. そのあとに次の3行がコールされる
 
