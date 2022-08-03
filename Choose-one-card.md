@@ -30,6 +30,7 @@ Playクラスでハンドからプレイされると、Play.doが実行される
 
 ## 解決編
 
+結局、Morph内の処理に問題があるということが分かった。Morph.doでは、targetをcardにMorphするのであるが、処理後にtarget.zone=Zone.SETASIDEとしている。（理由はよくわからないが、Morphしたものを再復活する可能性を見ているものと思われる。）しかし、現状ではZone.PLAY->Zone.SETASIDEではcontroller.fieldからの除去は行われない（ここの理由もはっきりとはわかっていない。）ので、Morphで一文追加しておいた。
 
 
 
