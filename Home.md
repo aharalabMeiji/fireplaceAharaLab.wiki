@@ -49,3 +49,5 @@ Welcome to the fireplaceAharaLab wiki!
 [[EnumSelectorまわり]]
 
 [[when a minion dies....]]
+
+[[Choose one card]]
