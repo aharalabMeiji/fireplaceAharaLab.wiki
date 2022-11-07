@@ -1,8 +1,28 @@
+### class Attack, class BG_Attack
+
+攻撃を行う。（双方向にHitしあう。）
+
+### class Hit
+
+打撃を与える。Predamageがトリガーされる。
+
+### class Predamage
+
+ダメージの前処理を行う。Damageがトリガーされる。
+
 ### class Damage 
 
-Hitがtriggerされると、順に`Predamage, Damage`がtriggerされ、ダメージの量と形態が決定される。（ここではヒットポイントの減少は行われない。）`divine_shield, lifesteal, poisonous`の処理はDamageで行われる。
+1. ダメージの量と形態が決定される。（ここではヒットポイントの減少は行われない。）関数 _hit で行われ、ヘルス=0になったならば to_be_destroyedフラグを立てる。
 
-(2022/6/9 - )`Damage`をtriggerするとき、`Deaths`もtriggerするようにしてみた。
+1. `divine_shield, lifesteal, poisonous`の処理はDamageで行われる。
+
+1.(2022/6/9 - )`Damage`をtriggerするとき、`Deaths`もtriggerするようにした。
+
+### class Destroy
+
+1. Zone.PLAY であるならば to_be_destroyedフラグを立てる。
+
+1. さもなくば、zone=GRAVEYARD にする。（_set_zone が4階層呼び出される。）
 
 ### class Deaths
 
@@ -12,74 +32,30 @@ Hitがtriggerされると、順に`Predamage, Damage`がtriggerされ、ダメ�
 
 3. `card.destroy`が実行されたとき
 
-実行内容：`game.process_deaths()`がコールされ、ＨＰが0になる状況のものの処理を行う。
+実行内容：`game.process_deaths()`がコールされる。
 
 ### game.process_death()
 
 0. `game.process_death()`は`Deaths`で実行される。
 
-1. 生きているentity全体(`game.live_entities`）のなかからto_be_destroyedフラグが立っているものだけをピックアップ
-
-2. 次のものが実行される。
-
-		self.action_start(BlockType.DEATHS, self, 0, None)
+1. 生きている entity 全体(`game.live_entities`）のなかからto_be_destroyedフラグが立っているものだけをピックアップする。（live_entities の範囲はハンド、デッキ、フィールド、シークレット、クエスト、リウォード、ウェポンを含む。バフやオーラバフは含まない。）
 
 2. ピックアップされたentityについてzoneをGRAVEYARDにしたのちに`Death`をtriggerする
 
-3. そのあとに次の3行がコールされる
-
-		self.check_for_end_game()
-		self.trigger(self, actions, event_args=None)# Deathのtrigger
-		self.action_end(BlockType.DEATHS, self)
-
-### game.action_start
-
-	def action_start(self, type, source, index, target):
-		self.manager.action_start(type, source, index, target)
-		if type != BlockType.PLAY:
-			self._action_stack += 1
-
-`self.manager.action_start(BlockType.DEATHS, self, 0, None)`が実行される。（ゲームマネージャーの動きについては別途解析を行う。今のところ無害）そのあと
-
-		self._action_stack += 1
-
-というフラグ調整が行われる。
-
-
-### game.action_end
-
-	def action_end(self, type, source):
-		self.manager.action_end(type, source)
-
-		if self.ended:
-			#raise GameOver("The game has ended.")
-			return
-		if type != BlockType.PLAY:
-			self._action_stack -= 1
-		if not self._action_stack:
-			if Config.LOGINFO:
-				print("(Game.action_end)Empty stack, refreshing auras")
-			if type ==BlockType.DEATHS:
-				if Config.LOGINFO:
-					print("this case is annoying us.")
-				return## avoid infinte loop
-			self.refresh_auras()
-			self.process_deaths()
-
-1. `self.manager.action_end(type, source)`はゲームマネージャー周りの話なのでＯＫ
-2. `self._action_stack -= 1`というフラグ調整も一応わかる（Death作業を行う間だけフラグが1加算されている）
-3. `self._action_stack`が1以上だとすると、self.refresh_auras()とself.process_death()がコールされる。
-
-特に、self.process_death()がコールされるところが問題で、ここが無限ループの温床になっている。いまは、どういう条件で無限ループが起こるか解析できていないので、無条件でreturnしているが、実はこのreturnはかなり頻繁に実行されており、適切に動いているかどうかの検証は必要である。一方で、`action_end`は`action_start`とペアになって別のところでもかなり頻繁にコールされており、この内容を変更することは影響が大きいと考えられる。
-
-ここを訪れる理由としては、「ミニオンが死ぬ」(A)「Deathがtriggerされる」「deathrattleがtriggerされる」「deathrattleでダメージを受けた別のミニオンが死ぬ」「process_deathsがコールされる」のようなことが想定される。このばあい、(A)のところで_action_stack=1になっているので、`if not self._action_stack:`の対象になる。
-
-
-
+3. そのあとにself.check_for_end_game()をコール
 
 ### class Death
 
-1. Deathrattle(target)がtriggerされる
+1. オーラをリフレッシュ
+
+1. death_log に記録、
+
+1. このタイミングで、ブロードキャストのONがコールされる。（AFTER扱いのような気もする。）
+
+1. DeathrattleとRebonrnがtriggerされる
+
+
+
 
 ## 例題
 
@@ -95,20 +71,20 @@ Hitがtriggerされると、順に`Predamage, Damage`がtriggerされ、ダメ�
 	* `Hit(グウル,3)`
 	* `PreDamage(グウル,3)`
 	* `Damage(グウル,3)`（グウル.to_be_destroyed:=1）（ここでcard.damageが加算され、実質的に死亡するかの条件が得られる。）
-* `Deaths()`（BG_Attackに引き続いてDeathsが呼ばれる。ここがやや人為的な作業になっている。これに従うならば、すべての単独のHitのtriggerに対してDeathsをtriggerしなければいけなくなる。）
+	* `Deaths()`
 	* `game.process_death()`
-		* `game.action_start(BlockType.DEATHS, self, 0, None)` （`self._action_stack := 1`）
+	* `game.action_start(BlockType.DEATHS, self, 0, None)` （`self._action_stack := 1`）
 		* `グウル.zone:=Zone.GRAVEYARD`
 		* `Death(グウル)`
-			* `Deathrattle(グウル)`
-				* `Hit(インプ,1)`
-					* `Predamage(インプ,1)`
-					* `Damage(インプ,1)`
-				* `Deaths()`（Hitに引き続いてDeathsが呼ばれる）（グウルのdeathrattle内で）
-					* `game.process_death()`
-						* `game.action_start(BlockType.DEATHS, self, 0, None)` （`self._action_stack := 2`）
-						* `インプ.zone:=Zone.GRAVEYARD`
-						* `Death(インプ)`
-						* `Deathrattle(インプ)`（以下略）
-						* action_end(self, type, source):（`self._action_stack := 1`）
-		* action_end(self, type, source):（`self._action_stack := 0`）
+		* `Deathrattle(グウル)`
+		* `Hit(インプ,1)`
+		* `Predamage(インプ,1)`
+		* `Damage(インプ,1)`
+		* `Deaths()`
+		* `game.process_death()`
+		* `game.action_start(BlockType.DEATHS, self, 0, None)` （`self._action_stack := 2`）
+			* `インプ.zone:=Zone.GRAVEYARD`
+			* `Death(インプ)`
+			* `Deathrattle(インプ)`（以下略）
+		* action_end(self, type, source):（`self._action_stack := 1`）
+	* action_end(self, type, source):（`self._action_stack := 0`）
