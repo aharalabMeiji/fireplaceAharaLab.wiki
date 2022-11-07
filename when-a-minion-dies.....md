@@ -40,7 +40,11 @@
 
 1. 生きている entity 全体(`game.live_entities`）のなかからto_be_destroyedフラグが立っているものだけをピックアップする。（live_entities の範囲はハンド、デッキ、フィールド、シークレット、クエスト、リウォード、ウェポンを含む。バフやオーラバフは含まない。）
 
+1. _action_stack+=1
+
 2. ピックアップされたentityについてzoneをGRAVEYARDにしたのちに`Death`をtriggerする
+
+1. _action_stack-=1
 
 3. そのあとにself.check_for_end_game()をコール
 
