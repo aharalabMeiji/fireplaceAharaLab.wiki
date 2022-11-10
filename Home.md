@@ -51,3 +51,5 @@ Welcome to the fireplaceAharaLab wiki!
 [[when a minion dies....]]
 
 [[Choose one card]]
+
+[[Summary of Specifications　_set_zone]]
