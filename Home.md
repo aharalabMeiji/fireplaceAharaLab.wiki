@@ -54,4 +54,4 @@ Welcome to the fireplaceAharaLab wiki!
 
 [[Summary of Specifications　_set_zone]]
 
-[[Summary if REQ_TARGET_IF_AVAILABLE and REQ_TARGET_TO_PLAY]]
+[[Summary of REQ_TARGET_IF_AVAILABLE and REQ_TARGET_TO_PLAY]]
