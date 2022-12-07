@@ -53,3 +53,5 @@ Welcome to the fireplaceAharaLab wiki!
 [[Choose one card]]
 
 [[Summary of Specifications　_set_zone]]
+
+[[Summary if REQ_TARGET_IF_AVAILABLE and REQ_TARGET_TO_PLAY]]
