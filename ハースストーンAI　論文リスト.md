@@ -33,6 +33,7 @@
 この論文は、トレーディングカードゲームのAIの開発に関心がある人々にとって興味深いものとなっています。また、このような強化学習モデルが、他のゲームや、自律走行車などの応用にも役立つ可能性があることが示唆されています。
 
 * "Hearthstone Battlegrounds: A Multi-Task Reinforcement Learning Environment" (2021) by Ignacio Gallo, Ziyang Han, Arnav Jain, Ojas Jokhakar, and Haoyu Xu
+
 「Hearthstone Battlegrounds: A Multi-Task Reinforcement Learning Environment」という論文は、Ignacio Gallo、Ziyang Han、Arnav Jain、Ojas Jokhakar、Haoyu Xuによって2021年に発表されたものです。この論文では、Hearthstone Battlegroundsと呼ばれるモードを対象にした強化学習環境について説明されています。
 
 Hearthstone Battlegroundsは、Hearthstoneというトレーディングカードゲームのモードの1つで、8人のプレイヤーが対戦するバトルロイヤル形式のゲームです。この論文では、このゲームを対象に、複数のタスクを統合した強化学習環境が開発されたことが示されています。
